@@ -1,0 +1,6 @@
+pygame
+SQLAlchemy
+PyMySQL
+passlib
+python-dotenv
+eel

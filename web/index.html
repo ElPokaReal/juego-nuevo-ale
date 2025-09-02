@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Granja Financiera - Farm Life Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    <!-- Fallback for offline -->
+    <link rel="stylesheet" href="assets/fonts/fontawesome-offline.css">
+</head>
+<body>
+    <!-- Simple Background -->
+    <div class="parallax-container"></div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Removed duplicate top-level login form; using the one inside .menu-panel -->
+
+        <!-- Game Title -->
+        <header class="game-header">
+            <h1 class="game-title">
+                <span class="title-main">TITULO DEL JUEGO</span>
+            </h1>
+        </header>
+
+        <!-- Main Menu Panel -->
+        <main class="menu-panel">
+            <div class="wood-frame">
+                <!-- Menu Buttons -->
+                <div class="menu-buttons" id="main-menu">
+                    <button class="farm-btn primary" id="login-btn">
+                        <span class="btn-icon"><i class="fas fa-user"></i></span>
+                        <span class="btn-text">Iniciar Sesión</span>
+                    </button>
+                    <button class="farm-btn secondary" id="register-btn">
+                        <span class="btn-icon"><i class="fas fa-seedling"></i></span>
+                        <span class="btn-text">Crear Cuenta</span>
+                    </button>
+                    <button class="farm-btn tertiary" id="settings-btn">
+                        <span class="btn-icon"><i class="fas fa-cog"></i></span>
+                        <span class="btn-text">Configuración</span>
+                    </button>
+                </div>
+
+                <!-- Login Form -->
+                <div class="auth-form hidden" id="login-form">
+                    <div class="form-header">
+                        <h2>Bienvenido de vuelta, granjero</h2>
+                        <p>Ingresa tus credenciales para continuar</p>
+                    </div>
+                    <form id="login-form-element">
+                        <div class="input-group">
+                            <label for="login-username">Usuario</label>
+                            <input type="text" id="login-username" name="username" required>
+                            <div class="input-decoration"><i class="fas fa-user"></i></div>
+                        </div>
+                        <div class="input-group">
+                            <label for="login-password">Contraseña</label>
+                            <input type="password" id="login-password" name="password" required>
+                            <div class="input-decoration"><i class="fas fa-key"></i></div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="farm-btn primary">
+                                <span class="btn-text">Entrar a la Granja</span>
+                            </button>
+                            <button type="button" class="farm-btn ghost" id="back-to-menu">
+                                <span class="btn-text">Volver</span>
+                            </button>
+                        </div>
+                        <div class="form-links">
+                            <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                        </div>
+                    </form>
+                    <div class="error-message hidden" id="login-error"></div>
+                </div>
+
+                <!-- Registration Form -->
+                <div class="auth-form hidden" id="register-form">
+                    <!-- Progress Indicator -->
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-step active" data-step="1">
+                                <div class="step-number">1</div>
+                                <div class="step-label">Cuenta</div>
+                            </div>
+                            <div class="progress-step" data-step="2">
+                                <div class="step-number">2</div>
+                                <div class="step-label">Seguridad</div>
+                            </div>
+                            <div class="progress-step" data-step="3">
+                                <div class="step-number">3</div>
+                                <div class="step-label">Confirmar</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="register-form-element">
+                        <!-- Step 1: Basic Info -->
+                        <div class="form-step active" id="step-1">
+                            <div class="form-header">
+                                <h2>Información Básica</h2>
+                                <p>Comencemos con lo esencial</p>
+                            </div>
+                            <div class="input-group">
+                                <label for="register-username">Usuario</label>
+                                <input type="text" id="register-username" name="username" required>
+                                <div class="input-decoration"><i class="fas fa-user-plus"></i></div>
+                            </div>
+                            <div class="input-group">
+                                <label for="register-email">Correo Electrónico</label>
+                                <input type="email" id="register-email" name="email" required>
+                                <div class="input-decoration"><i class="fas fa-envelope"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Security -->
+                        <div class="form-step" id="step-2">
+                            <div class="form-header">
+                                <h2>Seguridad</h2>
+                                <p>Protege tu granja con una contraseña segura</p>
+                            </div>
+                            <div class="input-group">
+                                <label for="register-password">Contraseña</label>
+                                <input type="password" id="register-password" name="password" required>
+                                <div class="input-decoration"><i class="fas fa-lock"></i></div>
+                                <div class="password-strength">
+                                    <div class="strength-bar"></div>
+                                    <span class="strength-text">Ingresa una contraseña</span>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="register-confirm-password">Confirmar Contraseña</label>
+                                <input type="password" id="register-confirm-password" name="confirmPassword" required>
+                                <div class="input-decoration"><i class="fas fa-key"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Confirmation -->
+                        <div class="form-step" id="step-3">
+                            <div class="form-header">
+                                <h2>¡Casi listo!</h2>
+                                <p>Revisa tu información antes de crear tu granja</p>
+                            </div>
+                            <div class="summary-info">
+                                <div class="summary-item">
+                                    <i class="fas fa-user"></i>
+                                    <span class="summary-label">Usuario:</span>
+                                    <span class="summary-value" id="summary-username">-</span>
+                                </div>
+                                <div class="summary-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span class="summary-label">Email:</span>
+                                    <span class="summary-value" id="summary-email">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-navigation">
+                            <button type="button" class="farm-btn ghost" id="prev-step" style="display: none;">
+                                <i class="fas fa-arrow-left"></i>
+                                <span class="btn-text">Anterior</span>
+                            </button>
+                            <button type="button" class="farm-btn primary" id="next-step">
+                                <span class="btn-text">Siguiente</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button type="submit" class="farm-btn primary" id="submit-register" style="display: none;">
+                                <i class="fas fa-seedling"></i>
+                                <span class="btn-text">Crear Mi Granja</span>
+                            </button>
+                            <button type="button" class="farm-btn ghost" id="back-to-menu-register">
+                                <span class="btn-text">Cancelar</span>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="error-message hidden" id="register-error"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Post-Auth Menu -->
+        <main class="menu-panel hidden" id="post-auth-menu">
+            <div class="wood-frame">
+                <div class="menu-buttons" id="post-auth-actions">
+                    <button class="farm-btn primary" id="new-game-btn">
+                        <span class="btn-icon"><i class="fas fa-seedling"></i></span>
+                        <span class="btn-text">Crear Nueva Partida</span>
+                    </button>
+                    <button class="farm-btn secondary" id="load-game-btn">
+                        <span class="btn-icon"><i class="fas fa-folder-open"></i></span>
+                        <span class="btn-text">Cargar Partida</span>
+                    </button>
+                    <button class="farm-btn tertiary" id="post-settings-btn">
+                        <span class="btn-icon"><i class="fas fa-cog"></i></span>
+                        <span class="btn-text">Ajustes</span>
+                    </button>
+                    <button class="farm-btn ghost" id="logout-btn">
+                        <span class="btn-icon"><i class="fas fa-door-open"></i></span>
+                        <span class="btn-text">Cerrar Sesión</span>
+                    </button>
+                </div>
+
+                <!-- Slots Area -->
+                <div class="slots-area hidden" id="slots-area">
+                    <h2>Partidas Guardadas</h2>
+                    <div class="slots-grid" id="slots-grid">
+                        <!-- Filled dynamically -->
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="farm-btn ghost" id="close-slots">
+                            <span class="btn-text">Cerrar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Settings Modal -->
+        <div class="modal-overlay hidden" id="settings-modal">
+            <div class="modal-content wood-frame">
+                <div class="modal-header">
+                    <h2>Configuración de la Granja</h2>
+                    <button class="close-btn" id="close-settings"><i class="fas fa-times"></i></button>
+                </div>
+                <!-- Sub-botones (tabs) de configuración -->
+                <div class="settings-tabs" role="tablist">
+                    <button class="tab-btn active" id="tab-display" data-tab="display" role="tab" aria-selected="true">
+                        <i class="fas fa-desktop"></i>
+                        <span>Pantalla</span>
+                    </button>
+                    <button class="tab-btn" id="tab-audio" data-tab="audio" role="tab" aria-selected="false">
+                        <i class="fas fa-volume-high"></i>
+                        <span>Audio</span>
+                    </button>
+                    <button class="tab-btn" id="tab-interface" data-tab="interface" role="tab" aria-selected="false">
+                        <i class="fas fa-sliders"></i>
+                        <span>Interfaz</span>
+                    </button>
+                </div>
+                <div class="settings-content">
+                    <div class="setting-group settings-section" id="section-display" data-section="display">
+                        <h3>Pantalla</h3>
+                        <div class="setting-item">
+                            <label for="display-mode">Modo de Pantalla:</label>
+                            <select id="display-mode" name="displayMode">
+                                <option value="windowed">Ventana</option>
+                                <option value="borderless">Sin Bordes</option>
+                                <option value="fullscreen">Pantalla Completa</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="screen-size">Tamaño de Pantalla:</label>
+                            <select id="screen-size" name="screenSize">
+                                <option value="800x600">800 x 600</option>
+                                <option value="1024x768">1024 x 768</option>
+                                <option value="1280x720">1280 x 720 (HD)</option>
+                                <option value="1920x1080">1920 x 1080 (Full HD)</option>
+                                <option value="2560x1440">2560 x 1440 (2K)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group settings-section hidden" id="section-audio" data-section="audio">
+                        <h3>Audio</h3>
+                        <div class="setting-item">
+                            <label for="master-volume">Volumen Principal:</label>
+                            <input type="range" id="master-volume" name="masterVolume" min="0" max="100" value="80">
+                            <span class="volume-value">80%</span>
+                        </div>
+                        <div class="setting-item">
+                            <label for="music-volume">Música:</label>
+                            <input type="range" id="music-volume" name="musicVolume" min="0" max="100" value="60">
+                            <span class="volume-value">60%</span>
+                        </div>
+                        <div class="setting-item">
+                            <label for="sfx-volume">Efectos de Sonido:</label>
+                            <input type="range" id="sfx-volume" name="sfxVolume" min="0" max="100" value="70">
+                            <span class="volume-value">70%</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-group settings-section hidden" id="section-interface" data-section="interface">
+                        <h3>Interfaz</h3>
+                        <div class="setting-item">
+                            <label for="font-scale">Tamaño de Fuente:</label>
+                            <select id="font-scale" name="fontScale">
+                                <option value="small">Pequeña</option>
+                                <option value="normal" selected>Normal</option>
+                                <option value="large">Grande</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="high-contrast">Alto Contraste:</label>
+                            <input type="checkbox" id="high-contrast" name="highContrast">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="farm-btn primary" id="save-settings">Guardar Cambios</button>
+                    <button class="farm-btn ghost" id="cancel-settings">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading-indicator hidden" id="loading">
+            <div class="loading-spinner"><i class="fas fa-wheat-awn"></i></div>
+            <p>Cargando tu granja...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/eel.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

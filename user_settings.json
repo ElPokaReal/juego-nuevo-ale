@@ -1,0 +1,12 @@
+{
+  "displayMode": "windowed",
+  "volume": {
+    "master": 62,
+    "music": 60,
+    "sfx": 56
+  },
+  "ui": {
+    "fontScale": "normal",
+    "highContrast": true
+  }
+}
